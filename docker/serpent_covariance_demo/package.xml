@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<package format="2">
+    <name>serpent_covariance_demo</name>
+    <version>0.1.0</version>
+    <description>Headless demo of serpent's Censi/LLS point-to-plane ICP covariance on synthetic corridor and room scenes</description>
+    <maintainer email="replication@example.com">OSRR replication</maintainer>
+    <license>Apache-2.0</license>
+
+    <buildtool_depend>catkin</buildtool_depend>
+    <depend>serpent</depend>
+    <depend>pointcloud_tools</depend>
+    <depend>eigen_ext</depend>
+</package>
