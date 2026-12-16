@@ -1,0 +1,25 @@
+# Upstream test_serpent does not compile: test/serpent.cpp calls serpent::to_ros/from_ros without including
+# serpent/utils/ros_conversion.hpp, and the test target does not compile src/utils/ros_conversion.cpp.
+# Applied inside the Docker image only (tracked files are left untouched).
+diff --git a/serpent/CMakeLists.txt b/serpent/CMakeLists.txt
+--- a/serpent/CMakeLists.txt	2026-12-16 09:22:09.527087964 +0100
++++ b/serpent/CMakeLists.txt	2026-12-16 09:22:09.546088121 +0100
+@@ -284,6 +284,7 @@
+ if(CATKIN_ENABLE_TESTING)
+     catkin_add_gtest(test_${PROJECT_NAME}
+         src/back_end/graph_manager.cpp
++        src/utils/ros_conversion.cpp
+         src/utils/utilities.cpp
+         test/graph_manager.cpp
+         test/registration_covariance.cpp
+diff --git a/serpent/test/serpent.cpp b/serpent/test/serpent.cpp
+--- a/serpent/test/serpent.cpp	2026-12-16 09:22:09.528087973 +0100
++++ b/serpent/test/serpent.cpp	2026-12-16 09:22:09.546088121 +0100
+@@ -11,6 +11,7 @@
+ #include <eigen_ros/eigen_ros.hpp>
+ 
+ #include "serpent/ImuBiases.h"
++#include "serpent/utils/ros_conversion.hpp"
+ #include "serpent/utils/utilities.hpp"
+ #include "test/read_data.hpp"
+ #include "test/test_utils.hpp"
